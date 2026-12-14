@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einstiegsquiz | Zertifikatslehrgang „Finanzwissen für Führungskräfte“</title>
+<style>
+:root{
+  --navy:#163050; --navy-2:#24466e; --gold:#c99f69; --gold-soft:#f5ecdf;
+  --grey:#5c6669; --line:#dcdfe2; --bg:#f6f7f8; --white:#fff;
+  --ok:#2f7a4f; --ok-soft:#e6f2ea; --bad:#a6402f; --bad-soft:#f8e9e5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:#1d2328;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+.sans{font-family:"Segoe UI",Helvetica,Arial,sans-serif}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.hwrap{max-width:860px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.htitle{font-size:1.02rem;letter-spacing:.01em}
+.htitle b{color:var(--gold);font-weight:normal}
+.btn-reset{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.82rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.btn-reset:hover{background:rgba(255,255,255,.12)}
+.progress{height:5px;background:var(--navy-2)}
+.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px 40px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:28px 30px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.kicker{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:600;margin-bottom:6px}
+h1{font-size:1.75rem;color:var(--navy);margin:0 0 12px;font-weight:normal}
+h2{font-size:1.35rem;color:var(--navy);margin:0 0 12px;font-weight:normal}
+h3{font-size:1.05rem;color:var(--navy);margin:22px 0 8px}
+p{margin:0 0 12px}
+.context{background:var(--bg);border-left:3px solid var(--gold);padding:12px 16px;margin:14px 0 16px;border-radius:0 4px 4px 0}
+.question{font-weight:bold;margin:16px 0 12px}
+details{border:1px solid var(--line);border-radius:6px;margin:10px 0 14px;background:#fbfbfc}
+summary{cursor:pointer;padding:9px 14px;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.88rem;color:var(--navy)}
+details div{padding:0 14px 12px;font-size:.95rem}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:11px 14px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover:not([disabled]){border-color:var(--navy-2);background:#f9fafb}
+.opt .mark{flex:0 0 24px;height:24px;border-radius:50%;border:1px solid var(--grey);display:flex;align-items:center;justify-content:center;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.8rem;color:var(--grey)}
+.opt.sel{border-color:var(--navy);background:#eef2f7}
+.opt.sel .mark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .mark{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .mark{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.tf{display:flex;gap:12px}
+.tf .opt{justify-content:center;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-weight:600}
+.slider-box{padding:8px 0 4px}
+.slider-val{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:1.6rem;color:var(--navy);text-align:center;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--navy)}
+.slider-scale{display:flex;justify-content:space-between;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.8rem;color:var(--grey)}
+.order-pool,.order-list{display:flex;flex-direction:column;gap:8px}
+.order-list{margin-bottom:14px;min-height:40px;border:1px dashed var(--line);border-radius:6px;padding:10px}
+.order-list .empty{color:var(--grey);font-size:.9rem;font-style:italic}
+.order-item{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.order-item .num{flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.85rem}
+.order-item.right{border-color:var(--ok);background:var(--ok-soft)}
+.order-item.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.label-sm{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.8rem;color:var(--grey);margin:4px 0 6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
+.actions .grp{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.92rem;border-radius:5px;padding:10px 18px;cursor:pointer;border:1px solid var(--navy);background:#fff;color:var(--navy);text-decoration:none;display:inline-block}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d2328}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.link{border:none;background:none;padding:10px 4px;text-decoration:underline;color:var(--grey)}
+.feedback{margin-top:18px;border-radius:6px;padding:14px 18px}
+.feedback.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.feedback.bad{background:var(--bad-soft);border-left:4px solid var(--bad)}
+.feedback .head{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;margin-bottom:6px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.fact{flex:1 1 150px;background:var(--gold-soft);border-radius:6px;padding:10px 14px;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.88rem}
+.fact b{display:block;font-size:1.1rem;color:var(--navy)}
+.scale5{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.scale5 .opt{flex:1 1 140px;flex-direction:column;gap:2px;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.85rem}
+.scale5 .opt b{font-size:1rem;color:var(--navy)}
+.scale5 .opt.sel b{color:var(--navy)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#fff;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.75rem;cursor:pointer;color:var(--grey)}
+.dot.cur{border-color:var(--navy);color:var(--navy);font-weight:700}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.score{font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:2.4rem;color:var(--navy);margin:4px 0 2px}
+.bars{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.bar-row{display:grid;grid-template-columns:minmax(150px,260px) 1fr 52px;gap:12px;align-items:center;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.88rem}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--navy)}
+.bar span.mid{background:var(--gold)}
+.bar span.low{background:var(--bad)}
+.tag{display:inline-block;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--gold-soft);color:#6b4f2a;margin-left:6px}
+ul.key{padding-left:20px;margin:6px 0 0}
+ul.key li{margin-bottom:8px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.cta .box{flex:1 1 280px;border:1px solid var(--line);border-radius:8px;padding:18px 20px;background:#fff}
+.cta .box.hl{border-color:var(--gold);background:var(--gold-soft)}
+.cta h3{margin-top:0}
+.note{font-size:.88rem;color:var(--grey)}
+footer{background:var(--navy);color:#cfd6de;text-align:center;font-family:"Segoe UI",Helvetica,Arial,sans-serif;font-size:.85rem;padding:14px 20px;letter-spacing:.04em}
+@media (max-width:600px){
+  .card{padding:20px 18px}
+  h1{font-size:1.4rem}
+  .htitle{font-size:.88rem}
+  .bar-row{grid-template-columns:1fr 46px}
+  .bar-row .bar{grid-column:1 / span 2;grid-row:2}
+  .tf{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="htitle">Zertifikatslehrgang <b>„Finanzwissen für Führungskräfte“</b></div>
+    <button class="btn-reset" id="btnReset" type="button" title="Alle Antworten löschen und von vorne beginnen">Antworten zurücksetzen</button>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<footer>BusinessClass Trainings</footer>
+
+<script>
+/* ---------- Einstellungen ---------- */
+var CONFIG = {
+  // Adresse der Informations- bzw. Buchungsseite (bei Bedarf austauschen)
+  infoUrl: "https://businessclasstrainings.com",
+  storageKey: "bct-finanzwissen-einstiegsquiz-v1"
+};
+
+var MODULES = [
+  "Modul 1: Finanzwissen Grundlagen",
+  "Modul 2: Finanzielle Führung & Nachhaltigkeit",
+  "Modul 3: Bilanzen lesen und verstehen",
+  "Modul 4: Kostenrechnung & Preiskalkulation",
+  "Modul 5: Planung & Budgetierung",
+  "Modul 6: Finanzierung & Investitionsrechnung"
+];
+
+var SELF_LEVELS = [
+  {t:"Einsteiger", d:"Finanzthemen sind für mich weitgehend neu."},
+  {t:"Grundkenntnisse", d:"Ich kenne die Begriffe, vertraue aber eher den Fachleuten."},
+  {t:"Solide", d:"Ich lese Berichte und kann die wichtigsten Zahlen einordnen."},
+  {t:"Fortgeschritten", d:"Ich arbeite regelmäßig mit Budgets und Kennzahlen."},
+  {t:"Sehr sicher", d:"Ich könnte anderen diese Themen erklären."}
+];
+
+/* ---------- Aufgaben ---------- */
+var QUESTIONS = [
+  {
+    module:0, type:"single", format:"Vorhersage",
+    title:"Der Biergarten nimmt einen Kredit auf",
+    context:"Ein Gründer hat einen Biergarten eröffnet. Für weitere geschäftliche Aktivitäten nimmt er einen Bankkredit über 20 Geldeinheiten auf. Das Geld fließt in die Kasse.",
+    question:"Was bewirkt dieser Geschäftsfall in Bilanz und Gewinn- und Verlustrechnung?",
+    terms:[["Bilanz","Gegenüberstellung von Vermögen (Aktiva) und Kapital (Passiva) zu einem Stichtag. Beide Seiten sind immer gleich groß, so wie bei einer Waage."],["Ergebnisneutral","Ein Vorgang verändert weder Ertrag noch Aufwand und damit auch den Gewinn nicht."]],
+    options:[
+      "Der Gewinn steigt um 20, weil mehr Geld im Unternehmen ist.",
+      "Die Bilanzsumme steigt um 20, der Gewinn bleibt unverändert.",
+      "Die Bilanzsumme bleibt gleich, weil sich nur die Zusammensetzung des Vermögens ändert.",
+      "Der Gewinn sinkt sofort um die gesamte Kreditsumme."
+    ],
+    correct:1,
+    explain:"Auf der Aktivseite steigt die Kasse um 20, auf der Passivseite das Fremdkapital um 20. Diesen Vorgang nennt man Bilanzverlängerung. Er ist ergebnisneutral, denn ein Kredit ist weder Ertrag noch Aufwand. Mehr Geld in der Kasse bedeutet also noch keinen Gewinn.",
+    key:"Geld in der Kasse und Gewinn sind zwei verschiedene Größen. Eine Kreditaufnahme verlängert die Bilanz, berührt aber den Gewinn nicht."
+  },
+  {
+    module:0, type:"tf", format:"Wahr oder falsch",
+    title:"Abschreibungen und Kasse",
+    context:"Die Theke und die Möbel des Biergartens verlieren mit der Zeit an Wert. Dieser Wertverlust wird mit 5 Geldeinheiten als Abschreibung erfasst.",
+    question:"Die Abschreibung mindert den Gewinn, obwohl in diesem Moment kein Geld aus der Kasse fließt.",
+    terms:[["Abschreibung","Verteilung der Anschaffungskosten eines Anlageguts auf die Jahre seiner Nutzung. Sie bildet den Wertverlust ab, etwa wenn ein Firmenwagen jedes Jahr weniger wert ist."]],
+    correct:true,
+    explain:"Abschreibungen sind Aufwand und mindern daher den Gewinn. Der Kassenbestand bleibt bei der Buchung unverändert. Aus diesem Grund unterscheiden sich Gewinn und Cashflow: Der Cashflow zeigt den Bargeldüberschuss einer Periode und ist für Finanzierungsfragen oft aussagekräftiger als der Gewinn.",
+    key:"Abschreibungen sind Aufwand ohne Auszahlung. Deshalb liegt der Cashflow meist über dem Gewinn."
+  },
+  {
+    module:1, type:"tf", format:"Wahr oder falsch",
+    title:"Laufzeit des Darlehens",
+    context:"Ein Unternehmen kauft eine Anlage mit einer Nutzungsdauer von fünf Jahren. Finanziert wird sie mit einem Darlehen, das bereits nach drei Jahren vollständig getilgt sein muss. Die Anlage bringt jährlich Rückflüsse von 200.000 €.",
+    question:"Diese Finanzierung ist unproblematisch, solange die Anlage jedes Jahr Rückflüsse erwirtschaftet.",
+    terms:[["Rückflüsse","Geldmittel, die eine Investition über die Umsätze wieder ins Unternehmen bringt."]],
+    correct:false,
+    explain:"Nach drei Jahren sind erst 600.000 € zurückgeflossen. Beträgt das Darlehen 1 Mio. €, fehlen bei Fälligkeit 400.000 €, und das Unternehmen muss eine neue Finanzierungsquelle finden. Der Grundsatz der Fristenkongruenz (goldene Bankregel) verlangt deshalb, dass Kapitalbindungsdauer und Kapitalüberlassungsdauer übereinstimmen: Langfristiges Vermögen wird mit langfristigem Kapital finanziert.",
+    key:"Fristenkongruenz: Die Laufzeit der Finanzierung soll zur Nutzungsdauer des finanzierten Vermögens passen."
+  },
+  {
+    module:1, type:"single", format:"Fallfrage",
+    title:"Tilgung ohne Gewinn?",
+    context:"Eine Unternehmerin kauft eine Maschine um 15 Mio. Geldeinheiten auf Kredit. Die Nutzungsdauer beträgt fünf Jahre. Für diese Jahre erwartet sie weder Gewinne noch Verluste. Trotzdem ist sie überzeugt, den Kredit ohne zusätzliches Eigenkapital aus der laufenden Geschäftstätigkeit zurückzahlen zu können.",
+    question:"Ist das möglich?",
+    terms:[["Innenfinanzierung","Finanzierung aus eigener Kraft, ohne dass Banken oder Gesellschafter neues Kapital zuführen."]],
+    options:[
+      "Nein. Ohne Gewinn fließt kein Geld in das Unternehmen.",
+      "Ja, über die Gegenwerte der Abschreibungen, die über die Umsätze zurückverdient werden.",
+      "Nur dann, wenn die Bank die Laufzeit des Kredits verlängert.",
+      "Nur durch den Verkauf der Maschine am Ende der Nutzungsdauer."
+    ],
+    correct:1,
+    explain:"Die Abschreibungen von 3 Mio. pro Jahr mindern den Gewinn, es fließt dafür aber kein Geld ab. Über die Umsatzerlöse kommen ihre Gegenwerte als liquide Mittel ins Unternehmen. Diese Finanzierung aus Abschreibungen ist eine Form der Innenfinanzierung. Weitere Quellen sind Rückstellungen, Rationalisierung und Vermögensumschichtung.",
+    key:"Gut geführte Unternehmen verdienen ihre Abschreibungen am Markt zurück und finanzieren daraus Ersatzinvestitionen und Tilgungen."
+  },
+  {
+    module:2, type:"slider", format:"Schätzfrage",
+    title:"Weniger Gewinn, höhere Rendite?",
+    context:"Ein Unternehmen hat ein Gesamtkapital von 1 Mio. €, das zur Gänze aus Eigenkapital besteht. Der Gewinn beträgt 100.000 €, die Eigenkapitalrentabilität also 10 %. Nun werden 20 % des Eigenkapitals durch einen Kredit über 200.000 € zu 6 % Zinsen ersetzt. Der Gewinn sinkt dadurch um die Zinsen auf 88.000 €.",
+    question:"Schätzen Sie: Wie hoch ist die Eigenkapitalrentabilität jetzt?",
+    terms:[["Eigenkapitalrentabilität","Gewinn im Verhältnis zum eingesetzten Eigenkapital. Sie zeigt, wie sich das Geld der Eigentümer verzinst."]],
+    min:5, max:15, step:0.5, start:10, unit:" %", correct:11, tol:0.5,
+    explain:"88.000 € Gewinn bezogen auf 800.000 € Eigenkapital ergeben 11 %. Der Gewinn sinkt, die Rendite der Eigentümer steigt. Dieser Leverage-Effekt (Hebelwirkung des Fremdkapitals) tritt ein, solange die Gesamtkapitalrentabilität (hier 10 %) über dem Fremdkapitalzins (hier 6 %) liegt. Steigen die Zinsen darüber, kippt der Effekt und wird negativ.",
+    key:"Fremdkapital hebt die Eigenkapitalrentabilität nur, solange die Gesamtkapitalrentabilität über dem Zinssatz liegt. Das Risiko steigt dabei mit."
+  },
+  {
+    module:2, type:"single", format:"Beurteilung",
+    title:"60 % Eigenkapitalrentabilität",
+    context:"Ein Unternehmen meldet in seinem Jahresbericht stolz eine Eigenkapitalrentabilität von 60 %.",
+    question:"Wie ist dieser Wert zu beurteilen?",
+    terms:[["Gesamtkapitalrentabilität","Ergebnis im Verhältnis zum gesamten eingesetzten Kapital, gleich ob es von Eigentümern oder Kreditgebern stammt."]],
+    options:[
+      "Ausgezeichnet. Ein höherer Wert ist kaum vorstellbar.",
+      "Er kann irreführend sein, etwa wenn der Eigenkapitalanteil sehr niedrig ist.",
+      "Er beweist, dass das Unternehmen keine Schulden hat.",
+      "Er ist für die Beurteilung eines Unternehmens ohne Bedeutung."
+    ],
+    correct:1,
+    explain:"Die Eigenkapitalrentabilität reagiert stark auf die Höhe des Eigenkapitals. Bei sehr wenig Eigenkapital entsteht schnell ein hoher Prozentwert, obwohl die Ertragslage nur mittelmäßig ist. Der Quick Test, ein in der Praxis verbreitetes Schnellverfahren mit vier Kennzahlen, verwendet deshalb die Gesamtkapitalrentabilität: Sie schwankt weniger, und der Leverage-Effekt kann sie nicht verzerren.",
+    key:"Eine einzelne Kennzahl sagt wenig. Erst im Zusammenhang mit Eigenkapitalquote und Gesamtkapitalrentabilität entsteht ein verlässliches Bild."
+  },
+  {
+    module:3, type:"slider", format:"Schätzfrage",
+    title:"Was kostet ein Preisnachlass?",
+    context:"Ein Produkt wird um 100 € verkauft. Die variablen Kosten je Stück betragen 60 €, der Deckungsbeitrag je Stück also 40 €. Der Vertrieb schlägt vor, den Preis um 10 % auf 90 € zu senken.",
+    question:"Schätzen Sie: Um wie viel Prozent muss die Absatzmenge steigen, damit der gesamte Deckungsbeitrag gleich bleibt?",
+    terms:[["Deckungsbeitrag","Preis minus variable Kosten. Dieser Betrag steht zur Deckung der Fixkosten (z. B. Miete, Gehälter) und für den Gewinn zur Verfügung."]],
+    min:0, max:100, step:1, start:10, unit:" %", correct:33, tol:2,
+    explain:"Der Deckungsbeitrag je Stück sinkt von 40 € auf 30 €, also um ein Viertel. Um insgesamt wieder gleich viel zu erwirtschaften, muss die Menge um 40 : 30 = 1,33, also um rund 33 % steigen. Ein Preisnachlass von 10 % verlangt hier ein Drittel mehr Absatz. Die Grundformel lautet: Gewinn = (Preis × Menge) − Kosten.",
+    key:"Preisnachlässe wirken stark auf den Gewinn. Die nötige Mehrmenge ergibt sich aus dem Deckungsbeitrag und wird meist deutlich unterschätzt."
+  },
+  {
+    module:3, type:"single", format:"Entscheidungsfall",
+    title:"Der Zusatzauftrag",
+    context:"Ihr Betrieb hat derzeit freie Kapazitäten. Ein Neukunde bietet für einen einmaligen Auftrag 70 € je Stück. Die Vollkosten je Stück betragen 90 €, davon sind 60 € variable Kosten. Die Fixkosten fallen ohnehin an.",
+    question:"Was empfehlen Sie aus Sicht der Kostenrechnung für diese kurzfristige Entscheidung?",
+    terms:[["Vollkosten","Variable und fixe Kosten zusammen, umgelegt auf ein Stück."],["Preisuntergrenze","Niedrigster Preis, zu dem ein Auftrag noch angenommen wird."]],
+    options:[
+      "Ablehnen, denn der Preis liegt 20 € unter den Vollkosten.",
+      "Annehmen, denn jedes Stück bringt 10 € Deckungsbeitrag zur Deckung der Fixkosten.",
+      "Nur annehmen, wenn der Kunde mindestens 90 € bezahlt.",
+      "Gleichgültig, der Auftrag verändert das Ergebnis nicht."
+    ],
+    correct:1,
+    explain:"Kurzfristig liegt die Preisuntergrenze bei den variablen Stückkosten, weil die Fixkosten ohnehin anfallen. Mit 70 € statt 60 € deckt jedes Stück 10 € der Fixkosten, das Ergebnis verbessert sich. Langfristig muss der Preis jedoch die gesamten Stückkosten decken. Deshalb wird eine Vollkostenrechnung durch die Teilkostenrechnung ergänzt und nicht ersetzt.",
+    key:"Kurzfristig zählt der Deckungsbeitrag, langfristig müssen die Vollkosten gedeckt sein."
+  },
+  {
+    module:4, type:"order", format:"Reihenfolge",
+    title:"Die integrierte Planung",
+    context:"Für das kommende Geschäftsjahr soll eine integrierte Planung erstellt werden, die Ergebnis, Zahlungsströme und Vermögen miteinander verbindet.",
+    question:"Bringen Sie die Schritte in die richtige Reihenfolge. Tippen Sie die Bausteine dazu nacheinander an.",
+    terms:[["Integrierte Planung","Planung, bei der Erfolgs-, Finanz- und Bilanzplanung aufeinander aufbauen und rechnerisch zusammenpassen."]],
+    items:[
+      "Ausgangsbilanz zum Beginn des Planjahres erfassen",
+      "Leistungsbudget erstellen (Erlöse und Kosten)",
+      "Finanzplan erstellen (Einnahmen und Ausgaben)",
+      "Planbilanz zum Ende des Planjahres ableiten"
+    ],
+    explain:"Ausgangspunkt ist die Vermögensbilanz zu Jahresbeginn. Das Leistungsbudget zeigt, ob ein zufriedenstellender Gewinn zu erwarten ist. Der Finanzplan erfasst die Zahlungsströme und ergibt einen Finanzmittelüberschuss oder einen Finanzmittelbedarf. Aus beiden wird die Planbilanz zum Jahresende abgeleitet. Ein geplanter Gewinn schließt einen Finanzmittelbedarf übrigens nicht aus, etwa wenn Investitionen, Tilgungen oder Gewinnausschüttungen anstehen.",
+    key:"Gewinn und Liquidität werden getrennt geplant: Erst Leistungsbudget und Finanzplan zusammen zeigen, ob ein Jahr finanziell trägt."
+  },
+  {
+    module:5, type:"slider", format:"Schätzfrage",
+    title:"Was ist künftiges Geld heute wert?",
+    context:"Eine Investition bringt in zwei Jahren einen Rückfluss von 121 Geldeinheiten. Das Unternehmen rechnet mit einem Kalkulationszinssatz von 10 % pro Jahr.",
+    question:"Schätzen Sie: Wie viel ist dieser Rückfluss heute wert?",
+    terms:[["Kalkulationszinssatz","Zinssatz, den das Unternehmen von einer Investition mindestens erwartet. Er berücksichtigt unter anderem Kreditzinsen und entgangene Erträge alternativer Anlagen."]],
+    min:80, max:121, step:1, start:121, unit:" GE", correct:100, tol:1,
+    explain:"Der Rückfluss wird zweimal mit 10 % abgezinst: 121 : 1,1 : 1,1 = 100. Dieser Barwert ist die Grundlage der Kapitalwertmethode, eines dynamischen Investitionsrechenverfahrens. Dynamische Verfahren berücksichtigen, wann Zahlungen anfallen. Statische Verfahren wie die Kosten- oder Amortisationsvergleichsrechnung betrachten dagegen nur eine Periode.",
+    key:"Geld, das später fließt, ist heute weniger wert. Dynamische Investitionsrechnungen machen diesen Unterschied sichtbar."
+  }
+];
+
+/* ---------- Zustand ---------- */
+var memStore = {};
+function loadState(){
+  try{ var s = localStorage.getItem(CONFIG.storageKey); if(s){ return JSON.parse(s); } }catch(e){ if(memStore[CONFIG.storageKey]) return JSON.parse(memStore[CONFIG.storageKey]); }
+  return null;
+}
+function saveState(){
+  var s = JSON.stringify(state);
+  try{ localStorage.setItem(CONFIG.storageKey, s); }catch(e){ memStore[CONFIG.storageKey] = s; }
+}
+function freshState(){ return {page:"start", self:null, answers:{}}; }
+var state = loadState() || freshState();
+if(!state.answers) state.answers = {};
+
+/* ---------- Hilfsfunktionen ---------- */
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(n){ return String(n).replace(".", ","); }
+function el(id){ return document.getElementById(id); }
+function ans(i){ if(!state.answers[i]) state.answers[i] = {value:null, checked:false, correct:false}; return state.answers[i]; }
+function answeredCount(){ var c=0; for(var i=0;i<QUESTIONS.length;i++){ if(state.answers[i] && state.answers[i].checked) c++; } return c; }
+function correctCount(){ var c=0; for(var i=0;i<QUESTIONS.length;i++){ if(state.answers[i] && state.answers[i].checked && state.answers[i].correct) c++; } return c; }
+function letter(i){ return "ABCDEFGH".charAt(i); }
+
+function evaluate(q, v){
+  if(q.type==="single") return v===q.correct;
+  if(q.type==="tf") return v===q.correct;
+  if(q.type==="slider") return Math.abs(Number(v)-q.correct) <= q.tol + 1e-9;
+  if(q.type==="order"){
+    if(!v || v.length!==q.items.length) return false;
+    for(var k=0;k<v.length;k++){ if(v[k]!==k) return false; }
+    return true;
+  }
+  return false;
+}
+
+/* ---------- Darstellung ---------- */
+function setProgress(){
+  var p = 0;
+  if(state.page==="result") p = 100;
+  else if(typeof state.page==="number") p = Math.round((state.page)/QUESTIONS.length*100);
+  el("progressBar").style.width = p + "%";
+}
+
+function render(){
+  var app = el("app");
+  if(state.page==="start") app.innerHTML = viewStart();
+  else if(state.page==="result") app.innerHTML = viewResult();
+  else app.innerHTML = viewQuestion(state.page);
+  setProgress();
+  bind();
+  saveState();
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+function viewStart(){
+  var h = '<div class="card">';
+  h += '<div class="kicker">Einstiegsquiz</div>';
+  h += '<h1>Wie gut kennen Sie die Zahlen Ihres Unternehmens?</h1>';
+  h += '<p>Führungskräfte treffen laufend Entscheidungen mit finanziellen Folgen: über Preise, Aufträge, Investitionen oder Budgets. Dieses Quiz zeigt Ihnen in rund zehn Minuten, wo Sie bereits sicher urteilen und wo sich ein genauerer Blick lohnt.</p>';
+  h += '<div class="facts"><div class="fact"><b>10 Aufgaben</b>aus allen sechs Modulen</div><div class="fact"><b>ca. 10 Minuten</b>Bearbeitungszeit</div><div class="fact"><b>Ergebnisprofil</b>mit Einordnung je Modul</div></div>';
+  h += '<p>Sie begegnen dabei unterschiedlichen Aufgabenformaten: Schätzfragen, Fallentscheidungen, Wahr-oder-falsch-Aussagen und einer Reihenfolge-Aufgabe. Nach jeder Antwort erhalten Sie eine kurze Begründung. Das Quiz eignet sich für Teilnehmende zu Beginn des Lehrgangs ebenso wie für alle, die sich vorab ein Bild von den Inhalten machen möchten.</p>';
+  h += '<h3>Bevor es losgeht: Wie schätzen Sie Ihr Finanzwissen ein?</h3>';
+  h += '<p class="note">Am Ende vergleichen wir Ihre Selbsteinschätzung mit Ihrem Ergebnis.</p>';
+  h += '<div class="scale5">';
+  for(var i=0;i<SELF_LEVELS.length;i++){
+    h += '<button type="button" class="opt'+(state.self===i?' sel':'')+'" data-self="'+i+'"><b>'+(i+1)+' · '+esc(SELF_LEVELS[i].t)+'</b>'+esc(SELF_LEVELS[i].d)+'</button>';
+  }
+  h += '</div>';
+  h += '<div class="actions"><span class="note">'+(state.self===null?'Bitte wählen Sie eine Stufe.':'Ihre Wahl: '+esc(SELF_LEVELS[state.self].t))+'</span>';
+  h += '<button type="button" class="btn primary" id="btnStart"'+(state.self===null?' disabled':'')+'>'+(answeredCount()>0?'Quiz fortsetzen':'Quiz starten')+'</button></div>';
+  h += '</div>';
+  return h;
+}
+
+function dotsHtml(cur){
+  var h = '<div class="dots" aria-label="Seitennavigation">';
+  for(var i=0;i<QUESTIONS.length;i++){
+    var a = state.answers[i], cls = "dot";
+    if(a && a.checked) cls += a.correct ? " ok" : " bad";
+    if(i===cur) cls += " cur";
+    h += '<button type="button" class="'+cls+'" data-goto="'+i+'" title="Aufgabe '+(i+1)+'">'+(i+1)+'</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function viewQuestion(i){
+  var q = QUESTIONS[i], a = ans(i), done = a.checked;
+  var h = '<div class="card">';
+  h += '<div class="kicker">Aufgabe '+(i+1)+' von '+QUESTIONS.length+' · '+esc(q.format)+'<span class="tag">'+esc(MODULES[q.module].split(":")[0])+'</span></div>';
+  h += '<h2>'+esc(q.title)+'</h2>';
+  h += '<div class="context">'+esc(q.context)+'</div>';
+  if(q.terms && q.terms.length){
+    h += '<details><summary>Begriffe kurz erklärt</summary><div>';
+    for(var t=0;t<q.terms.length;t++){ h += '<p><b>'+esc(q.terms[t][0])+':</b> '+esc(q.terms[t][1])+'</p>'; }
+    h += '</div></details>';
+  }
+  h += '<div class="question">'+esc(q.question)+'</div>';
+
+  if(q.type==="single"){
+    h += '<div class="opts">';
+    for(var o=0;o<q.options.length;o++){
+      var cls = "opt";
+      if(done){ if(o===q.correct) cls+=" right"; else if(o===a.value) cls+=" wrong"; }
+      else if(a.value===o) cls+=" sel";
+      h += '<button type="button" class="'+cls+'" data-opt="'+o+'"'+(done?' disabled':'')+'><span class="mark">'+letter(o)+'</span><span>'+esc(q.options[o])+'</span></button>';
+    }
+    h += '</div>';
+  }
+  else if(q.type==="tf"){
+    h += '<div class="tf">';
+    var vals=[true,false], labels=["Wahr","Falsch"];
+    for(var k=0;k<2;k++){
+      var c2="opt";
+      if(done){ if(vals[k]===q.correct) c2+=" right"; else if(vals[k]===a.value) c2+=" wrong"; }
+      else if(a.value===vals[k]) c2+=" sel";
+      h += '<button type="button" class="'+c2+'" data-tf="'+(vals[k]?1:0)+'"'+(done?' disabled':'')+'>'+labels[k]+'</button>';
+    }
+    h += '</div>';
+  }
+  else if(q.type==="slider"){
+    var v = (a.value===null || a.value===undefined) ? q.start : a.value;
+    h += '<div class="slider-box"><div class="slider-val" id="sliderVal">'+fmt(v)+esc(q.unit)+'</div>';
+    h += '<input type="range" id="slider" min="'+q.min+'" max="'+q.max+'" step="'+q.step+'" value="'+v+'"'+(done?' disabled':'')+' aria-label="Schätzwert">';
+    h += '<div class="slider-scale"><span>'+fmt(q.min)+esc(q.unit)+'</span><span>'+fmt(q.max)+esc(q.unit)+'</span></div></div>';
+  }
+  else if(q.type==="order"){
+    var seq = a.value || [];
+    h += '<div class="label-sm">Ihre Reihenfolge</div><div class="order-list">';
+    if(!seq.length) h += '<span class="empty">Noch keine Schritte gewählt.</span>';
+    for(var s=0;s<seq.length;s++){
+      var oc = "order-item";
+      if(done) oc += (seq[s]===s) ? " right" : " wrong";
+      h += '<div class="'+oc+'"><span class="num">'+(s+1)+'</span><span>'+esc(q.items[seq[s]])+'</span></div>';
+    }
+    h += '</div>';
+    if(!done){
+      var pool = shuffledOrder(i);
+      var rest = [];
+      for(var p=0;p<pool.length;p++){ if(seq.indexOf(pool[p])<0) rest.push(pool[p]); }
+      if(rest.length){
+        h += '<div class="label-sm">Verfügbare Schritte</div><div class="order-pool">';
+        for(var r=0;r<rest.length;r++){ h += '<button type="button" class="opt" data-ord="'+rest[r]+'"><span class="mark">+</span><span>'+esc(q.items[rest[r]])+'</span></button>'; }
+        h += '</div>';
+      }
+    }
+  }
+
+  if(done){
+    h += '<div class="feedback '+(a.correct?'ok':'bad')+'"><div class="head">'+feedbackHead(q,a)+'</div>'+esc(q.explain)+'</div>';
+  }
+
+  h += '<div class="actions"><div class="grp">';
+  h += '<button type="button" class="btn" id="btnPrev">Zurück</button>';
+  if(!done){
+    if(q.type==="order" && a.value && a.value.length) h += '<button type="button" class="btn link" id="btnClearOrder">Auswahl löschen</button>';
+  } else {
+    h += '<button type="button" class="btn link" id="btnRetry">Antwort zurücksetzen</button>';
+  }
+  h += '</div><div class="grp">';
+  if(!done) h += '<button type="button" class="btn primary" id="btnCheck"'+(canCheck(q,a)?'':' disabled')+'>Antwort prüfen</button>';
+  else h += '<button type="button" class="btn primary" id="btnNext">'+(i===QUESTIONS.length-1?'Zum Ergebnis':'Weiter')+'</button>';
+  h += '</div></div>';
+  h += dotsHtml(i);
+  h += '</div>';
+  return h;
+}
+
+function feedbackHead(q,a){
+  if(q.type==="slider"){
+    var diff = Math.round((Number(a.value)-q.correct)*10)/10;
+    var base = 'Richtiger Wert: '+fmt(q.correct)+q.unit+'. Ihre Schätzung: '+fmt(a.value)+q.unit+'.';
+    if(a.correct) return 'Gut geschätzt. '+base;
+    return (Math.abs(diff)<=q.tol*4 ? 'Knapp daneben. ' : 'Deutlich daneben. ')+base;
+  }
+  if(q.type==="order") return a.correct ? 'Richtig, die Reihenfolge stimmt.' : 'Noch nicht ganz. Die richtige Abfolge lautet: ' + q.items.map(function(t,n){ return (n+1)+'. '+t.split(' (')[0]; }).join('; ') + '.';
+  return a.correct ? 'Richtig.' : 'Nicht ganz.';
+}
+
+function canCheck(q,a){
+  if(q.type==="slider") return true;
+  if(q.type==="order") return a.value && a.value.length===q.items.length;
+  return a.value!==null && a.value!==undefined;
+}
+
+/* feste, aber gemischte Reihenfolge der Bausteine je Aufgabe */
+function shuffledOrder(i){
+  var n = QUESTIONS[i].items.length, arr=[], k;
+  for(k=0;k<n;k++) arr.push(k);
+  var seed = 7 + i*13;
+  for(k=n-1;k>0;k--){ seed = (seed*9301+49297)%233280; var j = Math.floor(seed/233280*(k+1)); var tmp=arr[k]; arr[k]=arr[j]; arr[j]=tmp; }
+  var same = true; for(k=0;k<n;k++){ if(arr[k]!==k){ same=false; break; } }
+  if(same) arr.reverse();
+  return arr;
+}
+
+function moduleStats(){
+  var stats = [];
+  for(var m=0;m<MODULES.length;m++) stats.push({total:0, ok:0, done:0});
+  for(var i=0;i<QUESTIONS.length;i++){
+    var s = stats[QUESTIONS[i].module], a = state.answers[i];
+    s.total++;
+    if(a && a.checked){ s.done++; if(a.correct) s.ok++; }
+  }
+  return stats;
+}
+
+function levelFromScore(pct){
+  if(pct>=90) return 4; if(pct>=70) return 3; if(pct>=50) return 2; if(pct>=30) return 1; return 0;
+}
+
+function viewResult(){
+  var n = QUESTIONS.length, done = answeredCount(), ok = correctCount();
+  var pct = n ? Math.round(ok/n*100) : 0;
+  var h = '<div class="card">';
+  h += '<div class="kicker">Ihr Ergebnis</div>';
+  h += '<div class="score">'+ok+' von '+n+'</div>';
+  h += '<p>'+resultText(pct)+'</p>';
+  if(done<n){
+    h += '<p class="note">Sie haben '+done+' von '+n+' Aufgaben bearbeitet. Offene Aufgaben zählen im Ergebnis als nicht gelöst. Über die Nummern unten gelangen Sie direkt zu jeder Aufgabe.</p>';
+  }
+
+  if(state.self!==null && state.self!==undefined){
+    var lv = levelFromScore(pct);
+    h += '<h3>Selbsteinschätzung und Ergebnis</h3><p>Sie haben sich zu Beginn als <b>'+esc(SELF_LEVELS[state.self].t)+'</b> eingestuft. Ihr Ergebnis entspricht etwa der Stufe <b>'+esc(SELF_LEVELS[lv].t)+'</b>. ';
+    if(lv>state.self) h += 'Sie wissen also mehr, als Sie sich zutrauen.';
+    else if(lv<state.self) h += 'Ein Teil der Fragen war schwieriger als erwartet. Gerade Schätzfragen zeigen, wie leicht das Gefühl bei Finanzthemen täuscht.';
+    else h += 'Ihre Selbsteinschätzung trifft gut zu.';
+    h += '</p>';
+  }
+
+  h += '<h3>Ihr Profil nach Modulen</h3><div class="bars">';
+  var st = moduleStats();
+  for(var m=0;m<MODULES.length;m++){
+    var s = st[m], p = s.total ? Math.round(s.ok/s.total*100) : 0;
+    var cls = p>=75 ? "" : (p>=50 ? "mid" : "low");
+    h += '<div class="bar-row"><span>'+esc(MODULES[m])+'</span><div class="bar"><span class="'+cls+'" style="width:'+Math.max(p,2)+'%"></span></div><span>'+s.ok+'/'+s.total+'</span></div>';
+  }
+  h += '</div>';
+  var weak = [];
+  for(var w=0;w<MODULES.length;w++){ if(st[w].ok < st[w].total) weak.push(MODULES[w]); }
+  if(weak.length){
+    h += '<p class="note">Besonders ergiebig dürften für Sie folgende Module sein: '+esc(weak.join("; "))+'.</p>';
+  } else {
+    h += '<p class="note">Sie haben alle Aufgaben gelöst. Der Lehrgang vertieft diese Grundlagen mit Fallstudien, Übungen und weiteren Kennzahlen.</p>';
+  }
+
+  h += '<h3>Die Kernaussagen im Überblick</h3><ul class="key">';
+  for(var i=0;i<QUESTIONS.length;i++){ h += '<li>'+esc(QUESTIONS[i].key)+'</li>'; }
+  h += '</ul>';
+
+  h += '<h3>Wie geht es weiter?</h3><div class="cta">';
+  h += '<div class="box"><h3>Sie haben den Lehrgang bereits gebucht?</h3><p>Nutzen Sie Ihr Profil als Orientierung. Module mit offenen Punkten verdienen besondere Aufmerksamkeit. Beginnen Sie auf der Lernplattform mit Modul 1, denn die weiteren Module bauen darauf auf.</p></div>';
+  h += '<div class="box hl"><h3>Sie möchten mehr über den Lehrgang erfahren?</h3><p>Der Zertifikatslehrgang umfasst sechs Module mit insgesamt 60 Lerneinheiten, 100 % online, mit Videos, Exposés, Praxisbeispielen und Fragen zur Selbstkontrolle.</p><a class="btn gold" href="'+esc(CONFIG.infoUrl)+'" target="_blank" rel="noopener">Mehr zum Lehrgang</a></div>';
+  h += '</div>';
+
+  h += '<div class="actions"><button type="button" class="btn" id="btnBackQ">Zurück zu den Aufgaben</button><button type="button" class="btn primary" id="btnRestart">Quiz neu starten</button></div>';
+  h += dotsHtml(-1);
+  h += '</div>';
+  return h;
+}
+
+function resultText(pct){
+  if(pct>=90) return 'Ein sehr gutes Ergebnis. Sie verfügen über ein belastbares Grundverständnis und können im Lehrgang gezielt vertiefen.';
+  if(pct>=70) return 'Ein gutes Ergebnis. Die Grundlagen sitzen, einzelne Zusammenhänge lohnen eine Vertiefung.';
+  if(pct>=50) return 'Eine solide Ausgangsbasis. Mehrere Zusammenhänge zwischen Gewinn, Liquidität und Kapital sind noch nicht gefestigt, und genau dort setzt der Lehrgang an.';
+  return 'Ein Ergebnis mit viel Potenzial. Die Aufgaben zeigen typische Stolpersteine, die der Lehrgang Schritt für Schritt auflöst.';
+}
+
+/* ---------- Ereignisse ---------- */
+function on(id, fn){ var e = el(id); if(e) e.onclick = fn; }
+
+function bind(){
+  var i = state.page;
+  var nodes, k;
+  if(state.page==="start"){
+    nodes = document.querySelectorAll("[data-self]");
+    for(k=0;k<nodes.length;k++){ nodes[k].onclick = function(){ state.self = parseInt(this.getAttribute("data-self"),10); render(); }; }
+    on("btnStart", function(){ if(state.self===null) return; state.page = firstOpen(); render(); });
+    return;
+  }
+  nodes = document.querySelectorAll("[data-goto]");
+  for(k=0;k<nodes.length;k++){ nodes[k].onclick = function(){ state.page = parseInt(this.getAttribute("data-goto"),10); render(); }; }
+  if(state.page==="result"){
+    on("btnBackQ", function(){ state.page = 0; render(); });
+    on("btnRestart", resetAll);
+    return;
+  }
+  var q = QUESTIONS[i], a = ans(i);
+  nodes = document.querySelectorAll("[data-opt]");
+  for(k=0;k<nodes.length;k++){ nodes[k].onclick = function(){ if(a.checked) return; a.value = parseInt(this.getAttribute("data-opt"),10); render(); }; }
+  nodes = document.querySelectorAll("[data-tf]");
+  for(k=0;k<nodes.length;k++){ nodes[k].onclick = function(){ if(a.checked) return; a.value = this.getAttribute("data-tf")==="1"; render(); }; }
+  nodes = document.querySelectorAll("[data-ord]");
+  for(k=0;k<nodes.length;k++){ nodes[k].onclick = function(){ if(a.checked) return; if(!a.value) a.value=[]; a.value.push(parseInt(this.getAttribute("data-ord"),10)); render(); }; }
+  var sl = el("slider");
+  if(sl){
+    if(a.value===null || a.value===undefined) a.value = q.start;
+    sl.oninput = function(){ a.value = parseFloat(this.value); el("sliderVal").textContent = fmt(a.value)+q.unit; saveState(); };
+  }
+  on("btnClearOrder", function(){ a.value = []; render(); });
+  on("btnCheck", function(){ if(!canCheck(q,a)) return; a.checked = true; a.correct = evaluate(q,a.value); render(); });
+  on("btnRetry", function(){ state.answers[i] = {value:null, checked:false, correct:false}; render(); });
+  on("btnPrev", function(){ state.page = (i===0) ? "start" : i-1; render(); });
+  on("btnNext", function(){ state.page = (i===QUESTIONS.length-1) ? "result" : i+1; render(); });
+}
+
+function firstOpen(){
+  for(var i=0;i<QUESTIONS.length;i++){ if(!(state.answers[i] && state.answers[i].checked)) return i; }
+  return "result";
+}
+
+function resetAll(){
+  state = freshState();
+  try{ localStorage.removeItem(CONFIG.storageKey); }catch(e){ delete memStore[CONFIG.storageKey]; }
+  render();
+}
+
+on("btnReset", function(){
+  var ok = true;
+  try{ ok = window.confirm("Alle Antworten löschen und das Quiz von vorne beginnen?"); }catch(e){ ok = true; }
+  if(ok) resetAll();
+});
+
+render();
+</script>
+</body>
+</html>
